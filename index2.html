@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oasis Spa — Plateforme complète</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- Swiper (slider) -->
+  <link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css" />
+
+  <style>
+    :root{--violet:#6c5ce7;--teal:#00b894;--bg:#f7f8fb;--dark:#0f1724}
+    body{background:var(--bg);font-family:Inter, Poppins, system-ui, sans-serif;color:#14213d}
+    .navbar{backdrop-filter: blur(6px);background:rgba(255,255,255,0.6)}
+    .brand{font-weight:700;color:var(--violet)}
+    header.hero{background:linear-gradient(135deg, rgba(108,92,231,0.88), rgba(0,184,148,0.7)), url('https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1600&q=60') center/cover; color:white; padding:6rem 0; border-radius:16px}
+    .btn-primary-gradient{background:linear-gradient(90deg,var(--violet),var(--teal));border:none;color:#fff}
+
+    /* Services */
+    .service-card{border-radius:14px;box-shadow:0 12px 30px rgba(18,25,35,0.06);overflow:hidden}
+
+    /* Gallery */
+    .gallery-grid img{width:100%;height:260px;object-fit:cover;border-radius:12px}
+
+    /* Swiper */
+    .swiper{border-radius:12px;overflow:hidden}
+
+    /* Tarifs */
+    .price-card{border-radius:12px;padding:20px;background:linear-gradient(180deg,#fff,#f8fbff);box-shadow:0 10px 30px rgba(13,20,30,0.06)}
+
+    /* Booking */
+    .avail-slot{cursor:pointer;padding:8px 10px;border-radius:8px;border:1px dashed #e6e9ef;margin:4px;display:inline-block}
+    .avail-slot.disabled{opacity:0.45;pointer-events:none}
+
+    /* Footer */
+    footer{background:#0f1724;color:#fff;padding:50px;border-radius:12px;margin-top:40px}
+
+    /* WhatsApp Floating */
+    .whatsapp-float{position:fixed;right:20px;bottom:20px;background:#25d366;color:#fff;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,0.18);z-index:2000}
+
+    /* Dark mode */
+    body.dark{background:#0b1220;color:#e6eef8}
+    body.dark header.hero{filter:brightness(0.8)}
+    body.dark .price-card{background:#0f1724}
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg py-3 fixed-top">
+  <div class="container">
+    <a class="navbar-brand brand" href="#">Oasis Spa</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Galerie</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tarifs">Tarifs</a></li>
+        <li class="nav-item"><a class="nav-link" href="#reservation">Réservation</a></li>
+        <li class="nav-item ms-3"><button id="darkToggle" class="btn btn-outline-secondary">🌙</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container" style="margin-top:6.5rem">
+  <!-- HERO -->
+  <header class="hero rounded-3 mb-5" data-aos="fade-up">
+    <div class="container text-center">
+      <h1 class="display-5">Relaxation & Bien-être — Oasis Spa</h1>
+      <p class="lead">Massages, rituels spa, soins visage & espace détente. Réservez en ligne.</p>
+      <a href="#reservation" class="btn btn-primary-gradient btn-lg">Réserver maintenant</a>
+    </div>
+  </header>
+
+  <!-- SERVICES + DETAILS -->
+  <section id="services" class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Nos services</h2>
+    <small class="text-muted">Rituels – Bien-être – Soins premium</small>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- MASSAGE RELAXANT -->
+    <div class="col-md-4" data-aos="fade-right">
+      <div class="service-card p-3">
+        <img src="img1.jpg" class="w-100" style="height:200px;object-fit:cover">
+        <div class="p-3">
+          <h5>Massage Relaxant</h5>
+          <p class="text-muted small">45 à 90 min · Huile chaude · Détente profonde.</p>
+          <a href="#reservation" class="text-decoration-none">Réserver →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MASSAGE AROMATHÉRAPIE -->
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="service-card p-3">
+        <img src="img8.jpg" class="w-100" style="height:200px;object-fit:cover">
+        <div class="p-3">
+          <h5>Massage Aromathérapie</h5>
+          <p class="text-muted small">Huiles essentielles bio · Relaxation & bien-être mental.</p>
+          <a href="#reservation" class="text-decoration-none">Réserver →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOIN VISAGE -->
+    <div class="col-md-4" data-aos="fade-left">
+      <div class="service-card p-3">
+        <img src="img2.jpg" class="w-100" style="height:200px;object-fit:cover">
+        <div class="p-3">
+          <h5>Soin Visage Professionnel</h5>
+          <p class="text-muted small">Nettoyage · Gommage · Masque · Hydratation profonde.</p>
+          <a href="#reservation" class="text-decoration-none">Réserver →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- GOMMAGE CORPOREL SUCRÉ/SALÉ -->
+    <div class="col-md-4" data-aos="fade-right">
+      <div class="service-card p-3">
+        <img src="img9.jpg" class="w-100" style="height:200px;object-fit:cover">
+        <div class="p-3">
+          <h5>Gommage Corporel</h5>
+          <p class="text-muted small">Sucre, sel marin ou café · Peau douce & lumineuse.</p>
+          <a href="#reservation" class="text-decoration-none">Réserver →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HAMMAM TRADITIONNEL -->
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="service-card p-3">
+        <img src="beautiful-shot-ancient-room-design-with-bathtub-small-indoor-pool.jpg" class="w-100" style="height:200px;object-fit:cover">
+        <div class="p-3">
+          <h5>Hammam Traditionnel</h5>
+          <p class="text-muted small">Vapeur chaude · Purification · Détente musculaire.</p>
+          <a href="#reservation" class="text-decoration-none">Réserver →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- RITUEL COMPLET (GOMMAGE + MASSAGE + MASK) -->
+    <div class="col-md-4" data-aos="fade-left">
+      <div class="service-card p-3">
+        <img src="img10.jpg" class="w-100" style="height:200px;object-fit:cover">
+        <div class="p-3">
+          <h5>Rituel Corps Complet</h5>
+          <p class="text-muted small">Gommage + Massage relaxant + Masque corporel.</p>
+          <a href="#reservation" class="text-decoration-none">Réserver →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MANUCURE / PÉDICURE -->
+    <div class="col-md-4" data-aos="fade-right">
+      <div class="service-card p-3">
+        <img src="img11.jpg" class="w-100" style="height:200px;object-fit:cover">
+        <div class="p-3">
+          <h5>Manucure & Pédicure Spa</h5>
+          <p class="text-muted small">Hydratation, gommage, vernis · Traitement complet mains/pieds.</p>
+          <a href="#reservation" class="text-decoration-none">Réserver →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MASSAGE DOS ANTI-STRESS -->
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="service-card p-3">
+        <img src="img12.jpg" class="w-100" style="height:200px;object-fit:cover">
+        <div class="p-3">
+          <h5>Massage Anti-Stress (Dos)</h5>
+          <p class="text-muted small">30 min · Pression ciblée · Libération des tensions.</p>
+          <a href="#reservation" class="text-decoration-none">Réserver →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAUNA -->
+    <div class="col-md-4" data-aos="fade-left">
+      <div class="service-card p-3">
+        <img src="img13.jpg" class="w-100" style="height:200px;object-fit:cover">
+        <div class="p-3">
+          <h5>Sauna</h5>
+          <p class="text-muted small">Détoxification · Relaxation · Amélioration circulation.</p>
+          <a href="#reservation" class="text-decoration-none">Réserver →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- GALLERY (Avant / Après + ambiance) -->
+  <section id="gallery" class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2>Galerie</h2>
+      <small class="text-muted">Avant / Après & Ambiance</small>
+    </div>
+
+    <!-- Slider professional -->
+    <div class="swiper mySwiper mb-4" data-aos="zoom-in">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="img3.jpg" style="width:100%;height:420px;object-fit:cover"></div>
+        <div class="swiper-slide"><img src="img4.jpg" style="width:100%;height:420px;object-fit:cover"></div>
+        <div class="swiper-slide"><img src="young-woman-home-doing-her-beauty-routine.jpg" style="width:100%;height:420px;object-fit:cover"></div>
+      </div>
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    </div>
+
+    <!-- Grid: avant / après -->
+    <div class="row g-3 gallery-grid">
+      <div class="col-md-4" data-aos="fade-up"><img src="img3.jpg" alt="Avant"></div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100"><img src="img4.jpg" alt="Après"></div>
+      <div class="col-md-4" data-aos="fade-up"><img src="img6.jpg" alt="Avant"></div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100"><img src="img5.jpg" alt="Après"></div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200"><img src="young-woman-home-doing-her-beauty-routine.jpg" alt="Ambiance"></div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200"><img src="osteopathy-patient-getting-treatment-massage.jpg" alt="Ambiance"></div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="tarifs" class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2>Nos tarifs</h2>
+      <small class="text-muted">Options claires et transparence</small>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-right">
+        <div class="price-card">
+          <h5>Découverte</h5>
+          <p class="h3">12 000 CFA</p>
+          <p class="small text-muted">Massage 45 min + accès sauna</p>
+          <button class="btn btn-primary-gradient w-100" onclick="startBookingPreset('Découverte')">Réserver</button>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-up">
+        <div class="price-card">
+          <h5>Soin visage</h5>
+          <p class="h3">18 000 CFA</p>
+          <p class="small text-muted">Protocole complet 60 min</p>
+          <button class="btn btn-primary-gradient w-100" onclick="startBookingPreset('Soin visage')">Réserver</button>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-left">
+        <div class="price-card">
+          <h5>Rituel Premium</h5>
+          <p class="h3">30 000 CFA</p>
+          <p class="small text-muted">Massage 90 min + gommage & bain</p>
+          <button class="btn btn-primary-gradient w-100" onclick="startBookingPreset('Rituel Premium')">Réserver</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Réservation avancée -->
+  <section id="reservation" class="mb-5">
+    <h2 class="mb-3">Réserver</h2>
+    <div class="row g-4">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="card p-4">
+          <form id="advancedBooking">
+            <div class="mb-3">
+              <label>Nom complet</label>
+              <input id="fullname" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label>Téléphone</label>
+              <input id="phone" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label>Service</label>
+              <select id="service" class="form-select" required>
+                <option>Massage relaxant</option>
+                <option>Soin visage</option>
+                <option>Hammam & Sauna</option>
+                <option>Rituel Premium</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label>Date</label>
+              <input id="date" type="date" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+              <label>Disponibilités</label>
+              <div id="slots" class="d-flex flex-wrap"></div>
+              <small class="text-muted">Choisissez une plage horaire. Les créneaux occupés sont grisés.</small>
+            </div>
+
+            <div class="mb-3">
+              <label>Paiement</label>
+              <div class="d-flex gap-2">
+                <button type="button" id="payStripe" class="btn btn-outline-primary">Payer par Stripe</button>
+                <button type="button" id="payWave" class="btn btn-outline-secondary">Wave / Orange</button>
+              </div>
+            </div>
+
+            <button class="btn btn-primary-gradient w-100" type="submit">Confirmer la réservation</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="card p-4">
+          <h5>Résumé</h5>
+          <ul class="list-unstyled small text-muted" id="bookingSummary">
+            <li>Nom : —</li>
+            <li>Téléphone : —</li>
+            <li>Service : —</li>
+            <li>Date : —</li>
+            <li>Heure : —</li>
+          </ul>
+          <hr>
+          <p class="small">Les créneaux sont limités. Le système réserve le créneau lorsqu'un paiement est confirmé (simulation si pas de back-end).</p>
+        </div>
+        <!-- Carte Google Maps -->
+<div class="mt-4">
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31094.25612550447!2d-17.4742855!3d14.6934252!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xec173c50c0c1f07%3A0x7c74e71e1a6041e3!2sDakar!5e0!3m2!1sfr!2ssn!4v1700000000000"
+        width="100%"
+        height="220"
+        style="border:0; border-radius: 10px;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin / Monitoring (simple) -->
+  <section class="mb-5">
+    <h5>Administration (simulé)</h5>
+    <div id="adminLog" class="small text-muted"></div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <h5>Oasis Spa</h5>
+        <p class="small">Relaxation • Soin • Sérénité</p>
+      </div>
+      <div class="col-md-4">
+        <h6>Contact</h6>
+        <p class="small">📞 +221 78 929 44 54<br>📧 contact@oasisspa.sn</p>
+      </div>
+      <div class="col-md-4">
+        <h6>Suivez-nous</h6>
+        <p class="small">Instagram · Facebook · TikTok</p>
+      </div>
+    </div>
+    <hr style="border-color:rgba(255,255,255,0.06)">
+    <div class="text-center small">© <span id="year"></span> Oasis Spa</div>
+  </div>
+</footer>
+
+<!-- WhatsApp floating -->
+<a class="whatsapp-float" href="https://wa.me/221770000000?text=Bonjour%20Oasis%20Spa" target="_blank" title="Contactez-nous sur WhatsApp">💬</a>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://unpkg.com/swiper@8/swiper-bundle.min.js"></script>
+
+<!-- Firebase (Firestore) - SDK v9 modular -->
+<script type="module">
+  // ========== CONFIGURATION REQUIRED (remplace par tes clés Firebase) ==========
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js';
+  import { getFirestore, collection, addDoc, query, where, getDocs, setDoc, doc } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
+
+  const firebaseConfig = {
+    apiKey: "REPLACE_WITH_YOUR_APIKEY",
+    authDomain: "REPLACE_WITH_YOUR_AUTHDOMAIN",
+    projectId: "REPLACE_WITH_YOUR_PROJECTID",
+    storageBucket: "REPLACE_WITH_YOUR_STORAGEBUCKET",
+    messagingSenderId: "REPLACE_WITH_YOUR_MESSAGINGSENDERID",
+    appId: "REPLACE_WITH_YOUR_APPID"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // ================= Swiper init =================
+  const swiper = new Swiper('.mySwiper', {
+    loop: true,
+    pagination: {el: '.swiper-pagination', clickable:true},
+    navigation: {nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev'},
+    autoplay: {delay:4000}
+  });
+
+  // AOS
+  AOS.init({duration:700, once:true});
+
+  // Dark mode toggle
+  const body = document.body;
+  const darkToggle = document.getElementById('darkToggle');
+  darkToggle.addEventListener('click', () => { body.classList.toggle('dark'); });
+
+  // ============ AVAILABILITY + Booking Logic (client + Firestore) ============
+  // For simplicity: slots are every hour from 09:00 to 18:00. Each slot has 'capacity' (stock) e.g., 2 simultaneous.
+  const SLOT_CAPACITY = 2;
+  const slotsContainer = document.getElementById('slots');
+  const dateInput = document.getElementById('date');
+  const adminLog = document.getElementById('adminLog');
+  const summary = document.getElementById('bookingSummary');
+
+  // helper: generate slots
+  function generateSlots(){
+    const arr = [];
+    for(let h=9; h<=18; h++){
+      const hh = String(h).padStart(2,'0') + ':00';
+      arr.push(hh);
+    }
+    return arr;
+  }
+
+  // render slots for selected date (check Firestore for bookings count)
+  async function renderSlotsFor(dateStr){
+    slotsContainer.innerHTML = '<div class="small text-muted mb-2">Chargement des créneaux…</div>';
+    const slots = generateSlots();
+    slotsContainer.innerHTML = '';
+
+    for(const s of slots){
+      const span = document.createElement('span');
+      span.className = 'avail-slot';
+      span.textContent = s;
+      span.dataset.slot = s;
+
+      // check bookings count for date+slot in Firestore
+      try{
+        const q = query(collection(db,'bookings'), where('date','==',dateStr), where('time','==',s));
+        const snap = await getDocs(q);
+        const taken = snap.size;
+        if(taken >= SLOT_CAPACITY){ span.classList.add('disabled'); span.title = 'Complet'; }
+      }catch(err){ console.error('Firestore error',err); }
+
+      span.addEventListener('click', ()=>{
+        document.querySelectorAll('.avail-slot').forEach(el=>el.classList.remove('selected'));
+        span.classList.add('selected');
+        updateSummary();
+      });
+
+      slotsContainer.appendChild(span);
+    }
+  }
+
+  dateInput.addEventListener('change', ()=>{
+    const dateVal = dateInput.value;
+    if(!dateVal) return;
+    renderSlotsFor(dateVal);
+  });
+
+  // Start booking from price preset
+  window.startBookingPreset = function(serviceName){
+    document.getElementById('service').value = serviceName;
+    document.getElementById('date').focus();
+  };
+
+  // Update summary box
+  function updateSummary(){
+    const name = document.getElementById('fullname').value || '—';
+    const phone = document.getElementById('phone').value || '—';
+    const service = document.getElementById('service').value;
+    const date = document.getElementById('date').value || '—';
+    const slotEl = document.querySelector('.avail-slot.selected');
+    const time = slotEl ? slotEl.dataset.slot : '—';
+
+    summary.innerHTML = `
+      <li>Nom : ${name}</li>
+      <li>Téléphone : ${phone}</li>
+      <li>Service : ${service}</li>
+      <li>Date : ${date}</li>
+      <li>Heure : ${time}</li>
+    `;
+  }
+
+  document.getElementById('fullname').addEventListener('input', updateSummary);
+  document.getElementById('phone').addEventListener('input', updateSummary);
+  document.getElementById('service').addEventListener('change', updateSummary);
+  document.getElementById('date').addEventListener('change', updateSummary);
+
+  // Stripe & Wave buttons (placeholders) - real payment requires server-side
+  document.getElementById('payStripe').addEventListener('click', async ()=>{
+    alert('Redirection vers Stripe Checkout (nécessite implémentation serveur).');
+    // Example client flow: call your server endpoint to create a Checkout Session then redirect
+    // fetch('/create-checkout-session', {method:'POST', body: JSON.stringify({amount: 12000})})...
+  });
+
+  document.getElementById('payWave').addEventListener('click', ()=>{
+    alert('Wave / Orange Money : ouvre votre modal de paiement (à implémenter via leur API).');
+  });
+
+  // submit booking: store to Firestore if slot still available
+  document.getElementById('advancedBooking').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const name = document.getElementById('fullname').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const service = document.getElementById('service').value;
+    const dateVal = document.getElementById('date').value;
+    const slotEl = document.querySelector('.avail-slot.selected');
+    if(!slotEl){ alert('Veuillez choisir un créneau horaire.'); return; }
+    const time = slotEl.dataset.slot;
+
+    // double-check remaining capacity
+    const q = query(collection(db,'bookings'), where('date','==',dateVal), where('time','==',time));
+    const snap = await getDocs(q);
+    if(snap.size >= SLOT_CAPACITY){ alert('Désolé, ce créneau vient d\'être réservé. Choisissez-en un autre.'); renderSlotsFor(dateVal); return; }
+
+    // write booking
+    try{
+      await addDoc(collection(db,'bookings'), {name,phone,service,date:dateVal,time,createdAt: new Date()});
+      adminLog.innerHTML += `<div>Réservation: ${name} — ${service} — ${dateVal} ${time}</div>`;
+      alert('✅ Réservation confirmée — nous vous contacterons pour le paiement et la confirmation.');
+      // mark slot as selected -> disable if full
+      renderSlotsFor(dateVal);
+      document.getElementById('advancedBooking').reset();
+      updateSummary();
+    }catch(err){ console.error(err); alert('Erreur lors de la réservation.'); }
+  });
+
+  // small helper to display year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+</script>
+
+<!-- Non-module fallback for year element (if Firestore module blocked by CSP) -->
+<script>if(!document.getElementById('year')){const footer = document.querySelector('footer .text-center'); if(footer){footer.textContent = '© ' + new Date().getFullYear() + ' Oasis Spa';}}</script>
+
+</body>
+</html>
